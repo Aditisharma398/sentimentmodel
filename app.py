@@ -1,5 +1,6 @@
 import streamlit as st
 import pickle
+from preprocess import clean_text
 
 st.title("Sentiment Analyzer 💬")
 
@@ -12,12 +13,17 @@ except:
 
 text = st.text_area("Enter your text:")
 
+
 if st.button("Analyze"):
     if text.strip() == "":
         st.warning("Please enter some text")
     else:
-        data = vectorizer.transform([text])
+        cleaned_text = clean_text(text)   # ✅ ADD THIS LINE
+
+        data = vectorizer.transform([cleaned_text])  # ✅ use cleaned text
         result = model.predict(data)
+
+    
 
         if result[0] == "positive":
             st.success("Positive 😊")

@@ -9,16 +9,19 @@ df = load_data()
 X = df['text']
 y = df['label']
 
-# convert text to numbers
-vectorizer = TfidfVectorizer()
+# improved vectorizer
+vectorizer = TfidfVectorizer(stop_words='english', ngram_range=(1,2))
 X = vectorizer.fit_transform(X)
 
-# train model
-model = LogisticRegression()
+# improved model
+model = LogisticRegression(max_iter=200, class_weight='balanced')
 model.fit(X, y)
 
-# save files
-pickle.dump(model, open("model.pkl", "wb"))
-pickle.dump(vectorizer, open("vectorizer.pkl", "wb"))
+# save files safely
+with open("model.pkl", "wb") as f:
+    pickle.dump(model, f)
+
+with open("vectorizer.pkl", "wb") as f:
+    pickle.dump(vectorizer, f)
 
 print("Model trained successfully!")
